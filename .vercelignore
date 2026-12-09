@@ -1,0 +1,6 @@
+.git
+README.md
+build.py
+data/
+*.md
+shorts/template.html

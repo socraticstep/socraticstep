@@ -1,0 +1,468 @@
+[
+ {
+  "n": 1,
+  "id": "facebook-dns",
+  "title": "Facebook vanished for 5½ hours, and its servers were fine (the 2021 DNS outage)",
+  "format": "OUTAGE FILE",
+  "topic": "DNS",
+  "hook": "Facebook vanished. Its servers were fine.",
+  "lesson": "DNS is part of your uptime",
+  "sources": [
+   "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+   "https://blog.cloudflare.com/october-2021-facebook-outage/"
+  ],
+  "publish_at": "2026-12-13T17:00:00+00:00",
+  "youtube_id": "pG8qYyf-tno"
+ },
+ {
+  "n": 2,
+  "id": "hit-rate",
+  "title": "Cache hit rate: why 90% to 99% means 10 times less database load",
+  "format": "BY THE NUMBERS",
+  "topic": "Caching",
+  "hook": "90% → 99% hits. 10× less load.",
+  "lesson": "Watch the miss rate: it is your database load",
+  "sources": [],
+  "publish_at": "2026-12-14T17:00:00+00:00",
+  "youtube_id": "4hjY_z8S49Q"
+ },
+ {
+  "n": 3,
+  "id": "replicas-backup",
+  "title": "Database replicas are not backups: one bad delete reaches every copy",
+  "format": "MYTH",
+  "topic": "Databases",
+  "hook": "“We have replicas, so we have backups.”",
+  "lesson": "Replication is for uptime. Backups are for mistakes.",
+  "sources": [],
+  "publish_at": "2026-12-15T17:00:00+00:00",
+  "youtube_id": "Ejr6kJq-oo8"
+ },
+ {
+  "n": 4,
+  "id": "round-robin",
+  "title": "Round robin with one slow server: what happens to its queue?",
+  "format": "INTERVIEW QUESTION",
+  "topic": "Load balancing",
+  "hook": "One slow server. Round robin. Then?",
+  "lesson": "Round robin is fair only when servers are equal",
+  "sources": [],
+  "publish_at": "2026-12-16T17:00:00+00:00",
+  "youtube_id": "oyAAVIw2D8c"
+ },
+ {
+  "n": 5,
+  "id": "type-url",
+  "title": "What happens when you type a URL and press Enter, step by step",
+  "format": "WHAT HAPPENS WHEN",
+  "topic": "Networking",
+  "hook": "You press Enter. Here’s every step.",
+  "lesson": "Name → address → request → response",
+  "sources": [],
+  "publish_at": "2026-12-17T17:00:00+00:00",
+  "youtube_id": "UajsF1jrOY0"
+ },
+ {
+  "n": 6,
+  "id": "stackoverflow",
+  "title": "Stack Overflow served 209 million requests a day from 9 web servers (2016)",
+  "format": "BY THE NUMBERS",
+  "topic": "Scaling",
+  "hook": "209 million requests/day. 9 web servers.",
+  "lesson": "Scale up first. Then out.",
+  "sources": [
+   "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/",
+   "https://aws.amazon.com/ec2/instance-types/u7i/"
+  ],
+  "publish_at": "2026-12-18T17:00:00+00:00",
+  "youtube_id": "-ltkvOD_pcU"
+ },
+ {
+  "n": 7,
+  "id": "cache-busting",
+  "title": "You fixed the CSS but users still see the bug: cache busting explained",
+  "format": "INTERVIEW QUESTION",
+  "topic": "CDN",
+  "hook": "You fixed the CSS. Users still see the bug.",
+  "lesson": "Change the name, never the file",
+  "sources": [
+   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+  ],
+  "publish_at": "2026-12-19T17:00:00+00:00",
+  "youtube_id": "KtuPOfKAHXU"
+ },
+ {
+  "n": 8,
+  "id": "cache-aside",
+  "title": "How a cache works: cache-aside in 40 seconds",
+  "format": "HOW IT WORKS",
+  "topic": "Caching",
+  "hook": "Read 10,000× a minute. Changed once a day.",
+  "lesson": "Cache what is read often and changes rarely",
+  "sources": [],
+  "publish_at": "2026-12-20T17:00:00+00:00",
+  "youtube_id": "TNoGwaAu4I4"
+ },
+ {
+  "n": 9,
+  "id": "github-43s",
+  "title": "GitHub lost a data center for 43 seconds and recovered in 24 hours (2018)",
+  "format": "OUTAGE FILE",
+  "topic": "Databases",
+  "hook": "43 seconds offline. 24 hours to recover.",
+  "lesson": "Failover can lose writes. Decide before it happens.",
+  "sources": [
+   "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+  ],
+  "publish_at": "2026-12-21T17:00:00+00:00",
+  "youtube_id": "KqjbS4dY6tw"
+ },
+ {
+  "n": 10,
+  "id": "sql-nosql",
+  "title": "SQL or NoSQL? How to choose your database",
+  "format": "THIS OR THAT",
+  "topic": "Databases",
+  "hook": "SQL or NoSQL? Start here.",
+  "lesson": "Default to SQL. Pick NoSQL for a named reason.",
+  "sources": [],
+  "publish_at": "2026-12-22T17:00:00+00:00",
+  "youtube_id": "791RDzaXYnE"
+ },
+ {
+  "n": 11,
+  "id": "exactly-once",
+  "title": "Message queues deliver at least once, not exactly once: idempotence explained",
+  "format": "MYTH",
+  "topic": "Queues",
+  "hook": "“The queue delivers each job once.”",
+  "lesson": "Assume every job runs twice",
+  "sources": [
+   "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html",
+   "https://kafka.apache.org/42/design/design/",
+   "https://www.rabbitmq.com/docs/confirms"
+  ],
+  "publish_at": "2026-12-23T17:00:00+00:00",
+  "youtube_id": "lzoARI8b2GI"
+ },
+ {
+  "n": 12,
+  "id": "load-balancer",
+  "title": "How a load balancer works: one address, many servers",
+  "format": "HOW IT WORKS",
+  "topic": "Load balancing",
+  "hook": "One address. Many servers behind it.",
+  "lesson": "One public address. Any number of private servers.",
+  "sources": [
+   "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+  ],
+  "publish_at": "2026-12-24T17:00:00+00:00",
+  "youtube_id": "sVEkK2CmVgk"
+ },
+ {
+  "n": 13,
+  "id": "knight-capital",
+  "title": "One server missed a deploy and Knight Capital lost $460 million in 45 minutes",
+  "format": "OUTAGE FILE",
+  "topic": "Automation",
+  "hook": "1 server missed a deploy. $460 million gone.",
+  "lesson": "Automate deploys. Verify every machine.",
+  "sources": [
+   "https://www.sec.gov/litigation/admin/2013/34-70694.pdf"
+  ],
+  "publish_at": "2026-12-25T17:00:00+00:00",
+  "youtube_id": "rzpiosXBifQ"
+ },
+ {
+  "n": 14,
+  "id": "read-your-writes",
+  "title": "You post a photo, refresh, and it is gone: replication lag explained",
+  "format": "INTERVIEW QUESTION",
+  "topic": "Databases",
+  "hook": "You post a photo. Refresh. It’s gone.",
+  "lesson": "Replicas lag. Read your own writes from the primary.",
+  "sources": [
+   "https://jepsen.io/consistency/models/read-your-writes"
+  ],
+  "publish_at": "2026-12-26T17:00:00+00:00",
+  "youtube_id": "U5UqGcCGdpQ"
+ },
+ {
+  "n": 15,
+  "id": "up-vs-out",
+  "title": "Scale up or scale out? Vertical vs horizontal scaling",
+  "format": "THIS OR THAT",
+  "topic": "Scaling",
+  "hook": "Bigger server, or more servers?",
+  "lesson": "Up first. Out for spares, or at the ceiling.",
+  "sources": [],
+  "publish_at": "2026-12-27T17:00:00+00:00",
+  "youtube_id": "tZM5NcIdb2o"
+ },
+ {
+  "n": 16,
+  "id": "mod-n",
+  "title": "Add one database shard and 80% of users move: why consistent hashing exists",
+  "format": "BY THE NUMBERS",
+  "topic": "Sharding",
+  "hook": "Add 1 database. 80% of users move.",
+  "lesson": "Pick consistent hashing before you need it",
+  "sources": [
+   "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+  ],
+  "publish_at": "2026-12-28T17:00:00+00:00",
+  "youtube_id": "Tj7x1YYRIO8"
+ },
+ {
+  "n": 17,
+  "id": "two-servers",
+  "title": "Two servers do not mean no downtime: the load balancer trap",
+  "format": "MYTH",
+  "topic": "Reliability",
+  "hook": "“Two servers means no more downtime.”",
+  "lesson": "Redundancy at every tier",
+  "sources": [],
+  "publish_at": "2026-12-29T17:00:00+00:00",
+  "youtube_id": "Jhw9XQQ6Qic"
+ },
+ {
+  "n": 18,
+  "id": "cdn",
+  "title": "How a CDN works: why photos load fast on the other side of the world",
+  "format": "HOW IT WORKS",
+  "topic": "CDN",
+  "hook": "Your server: Virginia. Your user: Sydney.",
+  "lesson": "Static files belong on a CDN",
+  "sources": [
+   "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/"
+  ],
+  "publish_at": "2026-12-30T17:00:00+00:00",
+  "youtube_id": "IadwZh79lGs"
+ },
+ {
+  "n": 19,
+  "id": "herd",
+  "title": "Facebook cut database peaks from 17,000 to 1,300 queries a second: the thundering herd fix",
+  "format": "BY THE NUMBERS",
+  "topic": "Caching",
+  "hook": "17,000 queries a second. Then 1,300.",
+  "lesson": "One miss, one query",
+  "sources": [
+   "https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf"
+  ],
+  "publish_at": "2026-12-31T17:00:00+00:00",
+  "youtube_id": "ypNk1mxEErE"
+ },
+ {
+  "n": 20,
+  "id": "sessions",
+  "title": "Autoscaling removes one server and 2,000 users are logged out: why?",
+  "format": "INTERVIEW QUESTION",
+  "topic": "Web tier",
+  "hook": "Remove 1 server. What happens to users?",
+  "lesson": "Keep the web tier stateless",
+  "sources": [
+   "https://12factor.net/processes"
+  ],
+  "publish_at": "2027-01-01T17:00:00+00:00",
+  "youtube_id": "7sMXztqDHMg"
+ },
+ {
+  "n": 21,
+  "id": "notion-480",
+  "title": "Why Notion split its database into 480 shards on 32 machines",
+  "format": "BY THE NUMBERS",
+  "topic": "Sharding",
+  "hook": "Why 480 shards on 32 machines?",
+  "lesson": "Many small shards: growing becomes moving",
+  "sources": [
+   "https://www.notion.com/blog/sharding-postgres-at-notion"
+  ],
+  "publish_at": "2027-01-02T17:00:00+00:00",
+  "youtube_id": "9T8-54iyDY0"
+ },
+ {
+  "n": 22,
+  "id": "queue",
+  "title": "Why uploads say \"processing\": message queues explained",
+  "format": "HOW IT WORKS",
+  "topic": "Queues",
+  "hook": "Why uploads say “processing…”",
+  "lesson": "Slow work goes after the response",
+  "sources": [],
+  "publish_at": "2027-01-03T17:00:00+00:00",
+  "youtube_id": "qf8CaiZ-zGc"
+ },
+ {
+  "n": 23,
+  "id": "s3-typo",
+  "title": "One mistyped command took Amazon S3 down for 4 hours (2017)",
+  "format": "OUTAGE FILE",
+  "topic": "Operations",
+  "hook": "One mistyped command. 4 hours of S3 down.",
+  "lesson": "Put the limits in the tool",
+  "sources": [
+   "https://aws.amazon.com/message/41926/"
+  ],
+  "publish_at": "2027-01-04T17:00:00+00:00",
+  "youtube_id": "Bj5IP3gggCY"
+ },
+ {
+  "n": 24,
+  "id": "cache-write",
+  "title": "Update the cache or delete it? The safe order when data changes",
+  "format": "INTERVIEW QUESTION",
+  "topic": "Caching",
+  "hook": "Data changed. What do you do first?",
+  "lesson": "Write the database. Then delete the cache.",
+  "sources": [
+   "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+   "https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf"
+  ],
+  "publish_at": "2027-01-05T17:00:00+00:00",
+  "youtube_id": "nDeb1E8fl2g"
+ },
+ {
+  "n": 25,
+  "id": "even-shards",
+  "title": "Sharding does not spread load evenly: the celebrity hot spot",
+  "format": "MYTH",
+  "topic": "Sharding",
+  "hook": "“Sharding spreads the load evenly.”",
+  "lesson": "A shard key spreads data, not load",
+  "sources": [
+   "https://discord.com/blog/how-discord-stores-trillions-of-messages"
+  ],
+  "publish_at": "2027-01-06T17:00:00+00:00",
+  "youtube_id": "uLY2bXr6loo"
+ },
+ {
+  "n": 26,
+  "id": "region-dark",
+  "title": "A whole data center goes dark: what happens, second by second",
+  "format": "WHAT HAPPENS WHEN",
+  "topic": "Data centers",
+  "hook": "A data center goes dark. Then what?",
+  "lesson": "Failover takes minutes and can lose seconds",
+  "sources": [
+   "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html"
+  ],
+  "publish_at": "2027-01-07T17:00:00+00:00",
+  "youtube_id": "iTRuZeA0A88"
+ },
+ {
+  "n": 27,
+  "id": "l4-l7",
+  "title": "Layer 4 vs layer 7 load balancers: what each one can see",
+  "format": "THIS OR THAT",
+  "topic": "Load balancing",
+  "hook": "Layer 4 or layer 7? It’s what they see.",
+  "lesson": "Speed: layer 4. Routing by URL: layer 7.",
+  "sources": [
+   "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+   "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+  ],
+  "publish_at": "2027-01-08T17:00:00+00:00",
+  "youtube_id": "bIpmM7eEflM"
+ },
+ {
+  "n": 28,
+  "id": "golden-signals",
+  "title": "The four golden signals: what Google SRE says to monitor",
+  "format": "BY THE NUMBERS",
+  "topic": "Operations",
+  "hook": "4 numbers that tell you something is wrong",
+  "lesson": "Latency · traffic · errors · saturation",
+  "sources": [
+   "https://sre.google/sre-book/monitoring-distributed-systems/"
+  ],
+  "publish_at": "2027-01-09T17:00:00+00:00",
+  "youtube_id": "nUI3sACGyD8"
+ },
+ {
+  "n": 29,
+  "id": "lru",
+  "title": "The cache is full: which item does LRU evict?",
+  "format": "INTERVIEW QUESTION",
+  "topic": "Caching",
+  "hook": "The cache is full. Who gets kicked out?",
+  "lesson": "A cache keeps what you used recently, and nothing for sure",
+  "sources": [],
+  "publish_at": "2027-01-10T17:00:00+00:00",
+  "youtube_id": "zdAUwwPni84"
+ },
+ {
+  "n": 30,
+  "id": "sharding",
+  "title": "Database sharding explained: when one database can’t take every write",
+  "format": "HOW IT WORKS",
+  "topic": "Sharding",
+  "hook": "Too many writes for one database?",
+  "lesson": "Shard only when the writes force you to",
+  "sources": [],
+  "publish_at": "2027-01-11T17:00:00+00:00",
+  "youtube_id": "XlSMH1bAojA"
+ },
+ {
+  "n": 31,
+  "id": "cache-or-shard",
+  "title": "Database at 90%: add a cache or shard it?",
+  "format": "INTERVIEW QUESTION",
+  "topic": "Architecture",
+  "hook": "Database at 90%. Cache or shard?",
+  "lesson": "Measure the load, then pick the fix",
+  "sources": [],
+  "publish_at": "2027-01-12T17:00:00+00:00",
+  "youtube_id": "EoBYShRJPUA"
+ },
+ {
+  "n": 32,
+  "id": "day-one",
+  "title": "Do you need to build for millions of users on day one?",
+  "format": "MYTH",
+  "topic": "Architecture",
+  "hook": "“Build for millions from day one.”",
+  "lesson": "Build for the users you have, plus one step",
+  "sources": [],
+  "publish_at": "2027-01-13T17:00:00+00:00",
+  "youtube_id": "YhZXyY3aZZU"
+ },
+ {
+  "n": 33,
+  "id": "dns-ttl",
+  "title": "You moved to a new server but users still reach the old one: DNS TTL",
+  "format": "INTERVIEW QUESTION",
+  "topic": "DNS",
+  "hook": "New server, new DNS. Users hit the old one.",
+  "lesson": "Change DNS one TTL ahead",
+  "sources": [
+   "https://www.rfc-editor.org/rfc/rfc2181#section-8"
+  ],
+  "publish_at": "2027-01-14T17:00:00+00:00",
+  "youtube_id": "ixbaGk3d6Xs"
+ },
+ {
+  "n": 34,
+  "id": "replicas-vs-shards",
+  "title": "Replicas vs shards: one fixes reads, the other fixes writes",
+  "format": "THIS OR THAT",
+  "topic": "Databases",
+  "hook": "Replicas or shards? Opposite problems.",
+  "lesson": "Reads: replicas. Writes: shards.",
+  "sources": [],
+  "publish_at": "2027-01-15T17:00:00+00:00",
+  "youtube_id": "s3qf7FiKyyk"
+ },
+ {
+  "n": 35,
+  "id": "photo-upload",
+  "title": "You post a photo: its whole trip through a big system",
+  "format": "WHAT HAPPENS WHEN",
+  "topic": "Architecture",
+  "hook": "You tap “post”. Here’s where it goes.",
+  "lesson": "Answer fast. Do the slow work after.",
+  "sources": [],
+  "publish_at": "2027-01-16T17:00:00+00:00",
+  "youtube_id": "nQG_zKTn1Us"
+ }
+]

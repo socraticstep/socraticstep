@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sources: how apps scale from 1 user to 10 million · SocraticStep</title>
+<meta name="description" content="The primary sources behind every number in the SocraticStep scaling explainer and its 35 Shorts, chapter by chapter.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../../">SocraticStep</a>
+  <nav aria-label="Site"><a href="../" aria-current="page">Scaling</a><a href="../../shorts/">Shorts</a><a href="https://www.youtube.com/@socraticstep">YouTube</a></nav>
+</div></header>
+<main class="wrap">
+  <small class="k"><a href="../">How apps scale from 1 user to 10 million</a> · Sources</small>
+  <h1>Where every number comes from</h1>
+  <p class="lede">The film and the Shorts only state what a primary source says: a company's own engineering post or
+    incident report, official documentation, a paper or an RFC. Old numbers are said with their year. Sources were read
+    in December 2026.</p>
+  <p class="note">Figures marked <i>assumption</i> are round numbers chosen for a lesson (the interactive lab lets you
+    change them), not measurements.</p>
+
+  <h2>Latency, the yardstick</h2>
+  <ul class="src">
+    <li>Memory about 100 ns, SSD random read about 16 µs, a round trip inside one data center about 0.5 ms, California to
+      the Netherlands about 150 ms. These are Colin Scott's figures (extrapolated from Peter Norvig's 2002 list, about
+      2020 values), taught as orders of magnitude.
+      <a href="https://colin-scott.github.io/personal_website/research/interactive_latency.html">Interactive latency numbers</a></li>
+  </ul>
+
+  <h2>1 · One server</h2>
+  <ul class="src">
+    <li>Stack Overflow, February 2016: 209,420,973 HTTP requests a day on 11 web servers (9 primary), 4 SQL Servers and
+      4 HAProxy load balancers. <a href="https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/">Nick Craver, Stack Overflow: The Architecture, 2016 Edition</a></li>
+    <li>In 2025 the public sites moved from their own data centers to Google Cloud.
+      <a href="https://stackoverflow.blog/2025/08/28/moving-the-public-stack-overflow-sites-to-the-cloud-part-1/">Stack Overflow blog, August 2025</a></li>
+  </ul>
+
+  <h2>DNS and TTL</h2>
+  <ul class="src">
+    <li>A TTL is a maximum, not a promise: resolvers may hold an answer for less time.
+      <a href="https://www.rfc-editor.org/rfc/rfc2181#section-8">RFC 2181 §8</a></li>
+    <li>Typical TTLs: 300 s for proxied records, 60 s to a day otherwise.
+      <a href="https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/">Cloudflare: TTL</a></li>
+    <li>DNS routing policies: failover, geolocation, latency, weighted and others.
+      <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html">Amazon Route 53: routing policies</a></li>
+  </ul>
+
+  <h2>3 · Scale up or out</h2>
+  <ul class="src">
+    <li>The largest machine for rent, as read in December 2026: 1,920 virtual processors and 32 TiB of memory
+      (<code>u7inh-32tb.480xlarge</code>). <a href="https://aws.amazon.com/ec2/instance-types/u7i/">AWS EC2 U7i instances</a></li>
+    <li>Figma ran one Postgres database on the largest physical AWS instance in 2020, before splitting it.
+      <a href="https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/">Figma: how our databases team lived to tell the scale</a></li>
+  </ul>
+
+  <h2>4 · Load balancer</h2>
+  <ul class="src">
+    <li>Round robin is the default; least connections and consistent hashing are options; failed servers are skipped.
+      <a href="https://nginx.org/en/docs/http/load_balancing.html">nginx: load balancing</a></li>
+    <li>Default health checks: every 30 s, out after 2 failures, so a dead server stops getting traffic after about a minute.
+      <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html">AWS ALB health checks</a></li>
+    <li>Sticky sessions pin a user to one server with a cookie, bypassing the balancing rule.
+      <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/sticky-sessions.html">AWS ALB sticky sessions</a></li>
+    <li>Layer 7 routes on path, host and headers and ends TLS; layer 4 forwards connections and handles millions of
+      requests a second. <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html">ALB</a> ·
+      <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html">NLB</a></li>
+  </ul>
+
+  <h2>5 · Replication</h2>
+  <ul class="src">
+    <li>Replica lag is usually well under 100 ms and grows with the write rate; a failed writer is replaced by promoting
+      a replica. <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html">Amazon Aurora replication</a></li>
+    <li>"A measurable delay between primary and standby."
+      <a href="https://www.postgresql.org/docs/current/hot-standby.html">PostgreSQL: hot standby</a> ·
+      <a href="https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html">MySQL semi-synchronous replication</a></li>
+    <li>Read-your-writes: a client's later read reflects its own earlier write.
+      <a href="https://jepsen.io/consistency/models/read-your-writes">Jepsen: read your writes</a></li>
+    <li>The film says primary and replica (AWS says writer and reader).</li>
+  </ul>
+
+  <h2>6 · Cache</h2>
+  <ul class="src">
+    <li>Cache-aside: read the cache; on a miss, read the database and fill the cache. On a write, update the database,
+      then delete the cached copy. <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside">Microsoft: cache-aside pattern</a></li>
+    <li>Facebook's memcache: deletes are idempotent; leases stop stale sets and the thundering herd. Peak database
+      queries fell from 17,000 to 1,300 a second.
+      <a href="https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf">Scaling Memcache at Facebook, NSDI 2013</a></li>
+    <li>Request coalescing: only one request goes out for an uncached item.
+      <a href="https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies">AWS Builders' Library: caching challenges</a></li>
+    <li>Redis round trip about 200 µs over a 1 Gbit network.
+      <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/">Redis: latency</a></li>
+    <li>The 1,000 reads a second and the hit rates are <i>assumptions</i> for the arithmetic.</li>
+  </ul>
+
+  <h2>7 · CDN</h2>
+  <ul class="src">
+    <li>Versioned file names get <code>Cache-Control: max-age=31536000, immutable</code>; the HTML gets <code>no-cache</code>.
+      <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching">MDN: HTTP caching</a> ·
+      <a href="https://web.dev/articles/http-cache">web.dev: HTTP cache</a></li>
+    <li>Only the first request for an uncached file in a data center goes to the origin.
+      <a href="https://developers.cloudflare.com/cache/concepts/default-cache-behavior/">Cloudflare: default cache behavior</a></li>
+    <li>Purging: hard and soft purges, surrogate keys. <a href="https://www.fastly.com/documentation/guides/concepts/edge-state/cache/purging">Fastly: purging</a></li>
+  </ul>
+
+  <h2>8 · Stateless web tier</h2>
+  <ul class="src">
+    <li>"Sticky sessions are a violation of twelve-factor": keep session state in a datastore such as Redis or Memcached.
+      <a href="https://12factor.net/processes">The Twelve-Factor App: processes</a></li>
+  </ul>
+
+  <h2>9 · Data centers</h2>
+  <ul class="src">
+    <li>Health checks every 30 s with 3 failures to fail over: about 90 s to notice, plus the record's TTL while
+      resolvers keep the old answer. <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html">Route 53 health checks</a> ·
+      <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html">DNS failover</a></li>
+  </ul>
+
+  <h2>10 · Message queue</h2>
+  <ul class="src">
+    <li>Standard queues deliver at least once, so consumers must be idempotent.
+      <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html">Amazon SQS queue types</a> ·
+      <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html">dead-letter queues</a></li>
+    <li>Kafka's default is at least once: "never lost but may be redelivered".
+      <a href="https://kafka.apache.org/42/design/design/">Apache Kafka design</a></li>
+    <li>Unacknowledged deliveries are requeued; consumers "should be implemented with idempotence in mind".
+      <a href="https://www.rabbitmq.com/docs/confirms">RabbitMQ: confirms</a></li>
+  </ul>
+
+  <h2>11 · Logs, metrics, automation</h2>
+  <ul class="src">
+    <li>The four golden signals: latency, traffic, errors, saturation.
+      <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE book: monitoring distributed systems</a></li>
+    <li>Delivery metrics. <a href="https://dora.dev/guides/dora-metrics/">DORA metrics</a></li>
+  </ul>
+
+  <h2>12 · Sharding</h2>
+  <ul class="src">
+    <li>Notion, 2021: 480 logical shards on 32 databases, 15 each, keyed by workspace ID; 480 divides evenly into many
+      machine counts. <a href="https://www.notion.com/blog/sharding-postgres-at-notion">Notion: sharding Postgres</a></li>
+    <li>Figma: replicas and vertical partitions first; the first horizontally sharded table in 2023.
+      <a href="https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/">Figma</a></li>
+    <li>Discord, 2023: hot partitions from busy channels. <a href="https://discord.com/blog/how-discord-stores-trillions-of-messages">Discord: how we store trillions of messages</a></li>
+    <li>GitHub split its main database by domain. <a href="https://github.blog/engineering/infrastructure/partitioning-githubs-relational-databases-scale/">GitHub: partitioning our relational databases</a></li>
+    <li>Consistent hashing: adding a node only affects its neighbours.
+      <a href="https://cs.brown.edu/courses/csci2950-u/f09/papers/chash97stoc.pdf">Karger et al., STOC 1997</a> ·
+      <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">Amazon Dynamo, SOSP 2007</a></li>
+    <li>From 4 to 5 shards with <code>id % n</code>, a key stays only when <code>k mod 4 = k mod 5</code>, which holds for
+      4 keys in every 20: 80% move. With a ring, about 1 in 5 moves. (Arithmetic, checked in the film's tests.)</li>
+  </ul>
+
+  <h2>The real incidents in the Shorts</h2>
+  <ul class="src">
+    <li><b>Facebook, 4 October 2021.</b> A maintenance command took down the backbone; the DNS servers withdrew
+      themselves because they couldn't reach the data centers. Down from about 15:50 to 21:20 UTC.
+      <a href="https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/">Facebook engineering</a> ·
+      <a href="https://blog.cloudflare.com/october-2021-facebook-outage/">Cloudflare</a></li>
+    <li><b>Amazon S3, 28 February 2017.</b> One mistyped input in an established playbook removed more servers than
+      intended; two subsystems needed a full restart. 9:37 AM to 1:54 PM PST.
+      <a href="https://aws.amazon.com/message/41926/">AWS summary</a></li>
+    <li><b>GitHub, 21 October 2018.</b> 43 seconds of lost connectivity led to 24 hours and 11 minutes of degraded
+      service; 954 writes on one cluster weren't yet copied west. No user data was lost.
+      <a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/">GitHub post-incident analysis</a></li>
+    <li><b>Knight Capital, 1 August 2012.</b> New code missed one of eight servers; old "Power Peg" code made about
+      4 million executions in about 45 minutes; over $460 million lost.
+      <a href="https://www.sec.gov/litigation/admin/2013/34-70694.pdf">SEC order 34-70694</a></li>
+  </ul>
+
+  <h2>Not said, on purpose</h2>
+  <p>Some well-known figures couldn't be confirmed in a primary source, so the film leaves them out: for example the
+    follower cut-off in Twitter's 2012 timeline design.</p>
+</main>
+<footer><div class="wrap">
+  <p>Found a mistake? Leave a comment under <a href="https://youtu.be/LoCqshn-d2Y">the video</a> with the source, and it will be fixed.</p>
+  <p><a href="https://www.youtube.com/@socraticstep">YouTube: @socraticstep</a> · <a href="https://socraticstep.com">socraticstep.com</a></p>
+</div></footer>
+</body>
+</html>

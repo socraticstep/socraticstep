@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>35 system design Shorts · SocraticStep</title>
+<meta name="description" content="35 one-minute system design Shorts: real outages, myths, interview questions and the numbers behind them. Each ends on its lesson, with sources.">
+<meta property="og:title" content="35 system design Shorts, one idea each">
+<meta property="og:image" content="https://socraticstep.vercel.app/scale/thumbnail.jpg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">SocraticStep</a>
+  <nav aria-label="Site"><a href="../scale/">Scaling</a><a href="./" aria-current="page">Shorts</a><a href="https://www.youtube.com/@socraticstep">YouTube</a></nav>
+</div></header>
+<main class="wrap">
+  <small class="k">From <a href="../scale/">How apps scale from 1 user to 10 million</a></small>
+  <h1><!--COUNT--> Shorts, one idea each</h1>
+  <p class="lede">Real outages, myths, interview questions and the numbers behind them. Each one stands on its own and
+    ends on its lesson. A new one comes out every day at 12:00 noon New York time.</p>
+  <div class="btns"><a class="btn" href="interactive/">Watch them all in one page</a><a class="btn" href="../scale/sources/">Sources</a></div>
+  <ol class="shorts">
+<!--LIST-->
+  </ol>
+</main>
+<footer><div class="wrap">
+  <p><a href="https://www.youtube.com/@socraticstep">YouTube: @socraticstep</a> · <a href="../scale/">The full explainer</a></p>
+</div></footer>
+<script>
+// before its day a Short is still private on YouTube: show when it comes out instead of a dead link
+for (const a of document.querySelectorAll('a.watch')) {
+  const at = new Date(a.dataset.at);
+  if (Date.now() < at) {
+    const s = document.createElement('span'); s.className = 'when';
+    s.textContent = 'Out ' + at.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+    a.nextElementSibling?.remove();          // the static date: the line above now says when, in the viewer's time
+    a.replaceWith(s);
+  }
+}
+</script>
+</body>
+</html>

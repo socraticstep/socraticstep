@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How apps scale from 1 user to 10 million · SocraticStep</title>
+<meta name="description" content="A 30-minute system design explainer: load balancers, replication, caches, CDNs, a stateless web tier, data centers, queues, monitoring and sharding, one problem at a time. With an interactive version and sources.">
+<meta property="og:title" content="How apps scale from 1 user to 10 million (every box explained)">
+<meta property="og:description" content="Each time something breaks, add the one piece that fixes it, and see what it costs. Video, interactive model and sources.">
+<meta property="og:image" content="https://socraticstep.vercel.app/scale/thumbnail.jpg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">SocraticStep</a>
+  <nav aria-label="Site"><a href="./" aria-current="page">Scaling</a><a href="../shorts/">Shorts</a><a href="https://www.youtube.com/@socraticstep">YouTube</a></nav>
+</div></header>
+<main class="wrap">
+  <small class="k">Explainer · System design · 30 min</small>
+  <h1>How apps scale from 1 user to 10 million</h1>
+  <p class="lede">One photo app, one server, one user. Then a thousand. Then ten million. Each time something breaks, we
+    add the one piece that fixes it, and look at what that piece costs: load balancers, replication, caches, CDNs, a
+    stateless web tier, multiple data centers, message queues, monitoring and sharding.</p>
+  <a class="poster" href="https://youtu.be/LoCqshn-d2Y"><img src="thumbnail.jpg" width="1280" height="720" alt="Watch on YouTube: 1 user to 10 million, every box explained."></a>
+  <div class="btns">
+    <a class="btn main" href="https://youtu.be/LoCqshn-d2Y">Watch on YouTube</a>
+    <a class="btn" href="interactive/">Interactive version</a>
+    <a class="btn" href="sources/">Sources for every number</a>
+  </div>
+
+  <h2>The interactive version</h2>
+  <p>The same film, running live in your browser rather than as a recording: the narration and the 3D model are the
+    video's own, but you can stop anywhere, turn the model around, and click any piece to see what it does.</p>
+  <ul>
+    <li><b>Predictions.</b> At each question the film waits for your answer before it shows what happens.</li>
+    <li><b>Lab.</b> Four experiments on the same model: <b>Break it</b> (add users and pieces, and see which tier gives
+      out first), <b>Balance</b> (round robin against least connections, live), <b>Cache</b> (hit rate, and an LRU
+      cache you fill by hand) and <b>Shard</b> (<code>id % n</code> against a hash ring).</li>
+    <li><b>Captions and transcript</b>, playback speed, and chapters.</li>
+  </ul>
+  <p class="note">Best on a laptop or desktop. The sound streams as it plays (about 23 MB for the whole film).</p>
+  <details><summary>Keyboard</summary>
+    <dl class="keys">
+      <dt>Space · K</dt><dd>play or pause</dd><dt>J · L</dt><dd>back or forward 10 s</dd><dt>← · →</dt><dd>back or forward 3 s</dd>
+      <dt>, · .</dt><dd>one frame, when paused</dd><dt>[ · ]</dt><dd>previous or next chapter</dd><dt>0 – 9</dt><dd>go to chapter</dd>
+      <dt>C</dt><dd>captions</dd><dt>M</dt><dd>sound</dd><dt>T</dt><dd>transcript</dd><dt>B</dt><dd>lab</dd><dt>?</dt><dd>help</dd>
+    </dl>
+    <p>Click a piece on the board to see what it is. Drag to look around, scroll to zoom.</p>
+  </details>
+
+  <h2>Chapters</h2>
+  <table>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=0">0:00</a></td><td>Intro: ten million people at once</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=54">0:54</a></td><td>One server</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=173">2:53</a></td><td>Split the database</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=278">4:38</a></td><td>Scale up or out</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=374">6:14</a></td><td>Load balancer</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=530">8:50</a></td><td>Replication</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=694">11:34</a></td><td>Cache</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=890">14:50</a></td><td>CDN</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=1024">17:04</a></td><td>Stateless web tier</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=1133">18:53</a></td><td>Data centers</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=1260">21:00</a></td><td>Message queue</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=1391">23:11</a></td><td>Logs, metrics, automation</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=1479">24:39</a></td><td>Sharding</td></tr>
+    <tr><td class="t"><a href="https://youtu.be/LoCqshn-d2Y?t=1676">27:56</a></td><td>Millions</td></tr>
+  </table>
+
+  <h2>The seven rules, in the order you'll need them</h2>
+  <ol class="rules">
+    <li>Redundancy at every tier</li>
+    <li>Cache what is read often</li>
+    <li>Static files belong on a CDN</li>
+    <li>Keep the web tier stateless</li>
+    <li>More than one data center</li>
+    <li>Monitor everything, automate what you do twice</li>
+    <li>Shard only when the writes force you</li>
+  </ol>
+
+  <h2>The predictions, with answers</h2>
+  <p>Make your guess in the video first. The answers are folded away.</p>
+  <details><summary>Ch 1 · 30 pages in one minute, DNS TTL of 5 minutes. How many DNS lookups?</summary><p><b>Once.</b> After the first lookup your computer remembers the answer until the TTL runs out.</p></details>
+  <details><summary>Ch 4 · Server 3 is 4× slower. Round robin. What happens to its line?</summary><p><b>It keeps growing.</b> Round robin hands it the same share as the fast servers, so it never catches up.</p></details>
+  <details><summary>Ch 5 · You read 20 ms after a write; the replica is 50 ms behind. What do you see?</summary><p><b>No photo.</b> The replica hasn't received the write yet: replication lag.</p></details>
+  <details><summary>Ch 6 · 1,000 reads a second, 90% cache hits. How many reach the database?</summary><p><b>100.</b> Only the misses do.</p></details>
+  <details><summary>Ch 7 · Sydney and London open the same new photo. How many fetches from the origin?</summary><p><b>Two.</b> One per edge: each edge misses once, then keeps a copy.</p></details>
+  <details><summary>Ch 8 · Server 3 is removed. 2,000 sessions live in its memory. What happens to them?</summary><p><b>They're all logged out.</b> The state lived on that one server.</p></details>
+  <details><summary>Ch 9 · Health checks every 30 s, 3 failures to fail over, TTL 60 s. Worst case?</summary><p><b>About 2½ minutes:</b> 90 s to notice, plus up to 60 s while resolvers keep the old answer.</p></details>
+  <details><summary>Ch 10 · 100 jobs a second, each worker does 5 a second. How many workers?</summary><p><b>20</b> (100 ÷ 5).</p></details>
+  <details><summary>Ch 12 · From 4 shards to 5 with <code>id % n</code>. What share of users move?</summary><p><b>80%,</b> four in every five. With a hash ring, about one in five.</p></details>
+  <details><summary>The last one · 50 reads per write, database at 90%. Cache or shard first?</summary><p>There's no single answer: it depends on what is filling the database. Measure first. Reply under the video with your reasoning.</p></details>
+
+  <h2>Credits</h2>
+  <p>The order of the story follows chapter 1 of <i>System Design Interview, Vol. 1</i> by Alex Xu. Everything in it was
+    checked against primary sources and updated where it has aged: primary/replica naming, replication lag, cache-aside
+    and thundering herds, at-least-once queues, consistent hashing, and why DNS failover is never instant.
+    <a href="sources/">See the sources</a>.</p>
+  <p>The ideas in this film are also cut into <a href="../shorts/">35 Shorts</a>, one idea each.</p>
+</main>
+<footer><div class="wrap">
+  <p><a href="https://www.youtube.com/@socraticstep">YouTube: @socraticstep</a> · <a href="https://socraticstep.com">socraticstep.com</a></p>
+</div></footer>
+</body>
+</html>

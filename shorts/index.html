@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>35 system design Shorts · SocraticStep</title>
+<meta name="description" content="35 one-minute system design Shorts: real outages, myths, interview questions and the numbers behind them. Each ends on its lesson, with sources.">
+<meta property="og:title" content="35 system design Shorts, one idea each">
+<meta property="og:image" content="https://socraticstep.vercel.app/scale/thumbnail.jpg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">SocraticStep</a>
+  <nav aria-label="Site"><a href="../scale/">Scaling</a><a href="./" aria-current="page">Shorts</a><a href="https://www.youtube.com/@socraticstep">YouTube</a></nav>
+</div></header>
+<main class="wrap">
+  <small class="k">From <a href="../scale/">How apps scale from 1 user to 10 million</a></small>
+  <h1>35 Shorts, one idea each</h1>
+  <p class="lede">Real outages, myths, interview questions and the numbers behind them. Each one stands on its own and
+    ends on its lesson. A new one comes out every day at 12:00 noon New York time.</p>
+  <div class="btns"><a class="btn" href="interactive/">Watch them all in one page</a><a class="btn" href="../scale/sources/">Sources</a></div>
+  <ol class="shorts">
+  <li id="facebook-dns"><span class="n">01</span><div>
+    <span class="chip f-outage">OUTAGE FILE</span> <span class="when">DNS</span>
+    <h3>Facebook vanished for 5½ hours, and its servers were fine (the 2021 DNS outage)</h3>
+    <p class="hook">“Facebook vanished. Its servers were fine.”</p>
+    <p class="les">DNS is part of your uptime</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/pG8qYyf-tno" data-at="2026-12-13T17:00:00+00:00">Watch the Short</a> <span class="when">Sun 13 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/">engineering.fb.com</a> <a href="https://blog.cloudflare.com/october-2021-facebook-outage/">blog.cloudflare.com</a> </p>
+  </div></li>
+  <li id="hit-rate"><span class="n">02</span><div>
+    <span class="chip f-numbers">BY THE NUMBERS</span> <span class="when">Caching</span>
+    <h3>Cache hit rate: why 90% to 99% means 10 times less database load</h3>
+    <p class="hook">“90% → 99% hits. 10× less load.”</p>
+    <p class="les">Watch the miss rate: it is your database load</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/4hjY_z8S49Q" data-at="2026-12-14T17:00:00+00:00">Watch the Short</a> <span class="when">Mon 14 Dec 2026</span></p>
+    
+  </div></li>
+  <li id="replicas-backup"><span class="n">03</span><div>
+    <span class="chip f-myth">MYTH</span> <span class="when">Databases</span>
+    <h3>Database replicas are not backups: one bad delete reaches every copy</h3>
+    <p class="hook">“We have replicas, so we have backups.”</p>
+    <p class="les">Replication is for uptime. Backups are for mistakes.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/Ejr6kJq-oo8" data-at="2026-12-15T17:00:00+00:00">Watch the Short</a> <span class="when">Tue 15 Dec 2026</span></p>
+    
+  </div></li>
+  <li id="round-robin"><span class="n">04</span><div>
+    <span class="chip f-interview">INTERVIEW QUESTION</span> <span class="when">Load balancing</span>
+    <h3>Round robin with one slow server: what happens to its queue?</h3>
+    <p class="hook">“One slow server. Round robin. Then?”</p>
+    <p class="les">Round robin is fair only when servers are equal</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/oyAAVIw2D8c" data-at="2026-12-16T17:00:00+00:00">Watch the Short</a> <span class="when">Wed 16 Dec 2026</span></p>
+    
+  </div></li>
+  <li id="type-url"><span class="n">05</span><div>
+    <span class="chip f-trace">WHAT HAPPENS WHEN</span> <span class="when">Networking</span>
+    <h3>What happens when you type a URL and press Enter, step by step</h3>
+    <p class="hook">“You press Enter. Here’s every step.”</p>
+    <p class="les">Name → address → request → response</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/UajsF1jrOY0" data-at="2026-12-17T17:00:00+00:00">Watch the Short</a> <span class="when">Thu 17 Dec 2026</span></p>
+    
+  </div></li>
+  <li id="stackoverflow"><span class="n">06</span><div>
+    <span class="chip f-numbers">BY THE NUMBERS</span> <span class="when">Scaling</span>
+    <h3>Stack Overflow served 209 million requests a day from 9 web servers (2016)</h3>
+    <p class="hook">“209 million requests/day. 9 web servers.”</p>
+    <p class="les">Scale up first. Then out.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/-ltkvOD_pcU" data-at="2026-12-18T17:00:00+00:00">Watch the Short</a> <span class="when">Fri 18 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/">nickcraver.com</a> <a href="https://aws.amazon.com/ec2/instance-types/u7i/">aws.amazon.com</a> </p>
+  </div></li>
+  <li id="cache-busting"><span class="n">07</span><div>
+    <span class="chip f-interview">INTERVIEW QUESTION</span> <span class="when">CDN</span>
+    <h3>You fixed the CSS but users still see the bug: cache busting explained</h3>
+    <p class="hook">“You fixed the CSS. Users still see the bug.”</p>
+    <p class="les">Change the name, never the file</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/KtuPOfKAHXU" data-at="2026-12-19T17:00:00+00:00">Watch the Short</a> <span class="when">Sat 19 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching">developer.mozilla.org</a> </p>
+  </div></li>
+  <li id="cache-aside"><span class="n">08</span><div>
+    <span class="chip f-how">HOW IT WORKS</span> <span class="when">Caching</span>
+    <h3>How a cache works: cache-aside in 40 seconds</h3>
+    <p class="hook">“Read 10,000× a minute. Changed once a day.”</p>
+    <p class="les">Cache what is read often and changes rarely</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/TNoGwaAu4I4" data-at="2026-12-20T17:00:00+00:00">Watch the Short</a> <span class="when">Sun 20 Dec 2026</span></p>
+    
+  </div></li>
+  <li id="github-43s"><span class="n">09</span><div>
+    <span class="chip f-outage">OUTAGE FILE</span> <span class="when">Databases</span>
+    <h3>GitHub lost a data center for 43 seconds and recovered in 24 hours (2018)</h3>
+    <p class="hook">“43 seconds offline. 24 hours to recover.”</p>
+    <p class="les">Failover can lose writes. Decide before it happens.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/KqjbS4dY6tw" data-at="2026-12-21T17:00:00+00:00">Watch the Short</a> <span class="when">Mon 21 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/">github.blog</a> </p>
+  </div></li>
+  <li id="sql-nosql"><span class="n">10</span><div>
+    <span class="chip vs">THIS OR THAT</span> <span class="when">Databases</span>
+    <h3>SQL or NoSQL? How to choose your database</h3>
+    <p class="hook">“SQL or NoSQL? Start here.”</p>
+    <p class="les">Default to SQL. Pick NoSQL for a named reason.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/791RDzaXYnE" data-at="2026-12-22T17:00:00+00:00">Watch the Short</a> <span class="when">Tue 22 Dec 2026</span></p>
+    
+  </div></li>
+  <li id="exactly-once"><span class="n">11</span><div>
+    <span class="chip f-myth">MYTH</span> <span class="when">Queues</span>
+    <h3>Message queues deliver at least once, not exactly once: idempotence explained</h3>
+    <p class="hook">“The queue delivers each job once.”</p>
+    <p class="les">Assume every job runs twice</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/lzoARI8b2GI" data-at="2026-12-23T17:00:00+00:00">Watch the Short</a> <span class="when">Wed 23 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html">docs.aws.amazon.com</a> <a href="https://kafka.apache.org/42/design/design/">kafka.apache.org</a> <a href="https://www.rabbitmq.com/docs/confirms">rabbitmq.com</a> </p>
+  </div></li>
+  <li id="load-balancer"><span class="n">12</span><div>
+    <span class="chip f-how">HOW IT WORKS</span> <span class="when">Load balancing</span>
+    <h3>How a load balancer works: one address, many servers</h3>
+    <p class="hook">“One address. Many servers behind it.”</p>
+    <p class="les">One public address. Any number of private servers.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/sVEkK2CmVgk" data-at="2026-12-24T17:00:00+00:00">Watch the Short</a> <span class="when">Thu 24 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html">docs.aws.amazon.com</a> </p>
+  </div></li>
+  <li id="knight-capital"><span class="n">13</span><div>
+    <span class="chip f-outage">OUTAGE FILE</span> <span class="when">Automation</span>
+    <h3>One server missed a deploy and Knight Capital lost $460 million in 45 minutes</h3>
+    <p class="hook">“1 server missed a deploy. $460 million gone.”</p>
+    <p class="les">Automate deploys. Verify every machine.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/rzpiosXBifQ" data-at="2026-12-25T17:00:00+00:00">Watch the Short</a> <span class="when">Fri 25 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://www.sec.gov/litigation/admin/2013/34-70694.pdf">sec.gov</a> </p>
+  </div></li>
+  <li id="read-your-writes"><span class="n">14</span><div>
+    <span class="chip f-interview">INTERVIEW QUESTION</span> <span class="when">Databases</span>
+    <h3>You post a photo, refresh, and it is gone: replication lag explained</h3>
+    <p class="hook">“You post a photo. Refresh. It’s gone.”</p>
+    <p class="les">Replicas lag. Read your own writes from the primary.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/U5UqGcCGdpQ" data-at="2026-12-26T17:00:00+00:00">Watch the Short</a> <span class="when">Sat 26 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://jepsen.io/consistency/models/read-your-writes">jepsen.io</a> </p>
+  </div></li>
+  <li id="up-vs-out"><span class="n">15</span><div>
+    <span class="chip vs">THIS OR THAT</span> <span class="when">Scaling</span>
+    <h3>Scale up or scale out? Vertical vs horizontal scaling</h3>
+    <p class="hook">“Bigger server, or more servers?”</p>
+    <p class="les">Up first. Out for spares, or at the ceiling.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/tZM5NcIdb2o" data-at="2026-12-27T17:00:00+00:00">Watch the Short</a> <span class="when">Sun 27 Dec 2026</span></p>
+    
+  </div></li>
+  <li id="mod-n"><span class="n">16</span><div>
+    <span class="chip f-numbers">BY THE NUMBERS</span> <span class="when">Sharding</span>
+    <h3>Add one database shard and 80% of users move: why consistent hashing exists</h3>
+    <p class="hook">“Add 1 database. 80% of users move.”</p>
+    <p class="les">Pick consistent hashing before you need it</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/Tj7x1YYRIO8" data-at="2026-12-28T17:00:00+00:00">Watch the Short</a> <span class="when">Mon 28 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">allthingsdistributed.com</a> </p>
+  </div></li>
+  <li id="two-servers"><span class="n">17</span><div>
+    <span class="chip f-myth">MYTH</span> <span class="when">Reliability</span>
+    <h3>Two servers do not mean no downtime: the load balancer trap</h3>
+    <p class="hook">“Two servers means no more downtime.”</p>
+    <p class="les">Redundancy at every tier</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/Jhw9XQQ6Qic" data-at="2026-12-29T17:00:00+00:00">Watch the Short</a> <span class="when">Tue 29 Dec 2026</span></p>
+    
+  </div></li>
+  <li id="cdn"><span class="n">18</span><div>
+    <span class="chip f-how">HOW IT WORKS</span> <span class="when">CDN</span>
+    <h3>How a CDN works: why photos load fast on the other side of the world</h3>
+    <p class="hook">“Your server: Virginia. Your user: Sydney.”</p>
+    <p class="les">Static files belong on a CDN</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/IadwZh79lGs" data-at="2026-12-30T17:00:00+00:00">Watch the Short</a> <span class="when">Wed 30 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://developers.cloudflare.com/cache/concepts/default-cache-behavior/">developers.cloudflare.com</a> </p>
+  </div></li>
+  <li id="herd"><span class="n">19</span><div>
+    <span class="chip f-numbers">BY THE NUMBERS</span> <span class="when">Caching</span>
+    <h3>Facebook cut database peaks from 17,000 to 1,300 queries a second: the thundering herd fix</h3>
+    <p class="hook">“17,000 queries a second. Then 1,300.”</p>
+    <p class="les">One miss, one query</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/ypNk1mxEErE" data-at="2026-12-31T17:00:00+00:00">Watch the Short</a> <span class="when">Thu 31 Dec 2026</span></p>
+    <p class="srcs">Sources: <a href="https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf">usenix.org</a> </p>
+  </div></li>
+  <li id="sessions"><span class="n">20</span><div>
+    <span class="chip f-interview">INTERVIEW QUESTION</span> <span class="when">Web tier</span>
+    <h3>Autoscaling removes one server and 2,000 users are logged out: why?</h3>
+    <p class="hook">“Remove 1 server. What happens to users?”</p>
+    <p class="les">Keep the web tier stateless</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/7sMXztqDHMg" data-at="2027-01-01T17:00:00+00:00">Watch the Short</a> <span class="when">Fri 1 Jan 2027</span></p>
+    <p class="srcs">Sources: <a href="https://12factor.net/processes">12factor.net</a> </p>
+  </div></li>
+  <li id="notion-480"><span class="n">21</span><div>
+    <span class="chip f-numbers">BY THE NUMBERS</span> <span class="when">Sharding</span>
+    <h3>Why Notion split its database into 480 shards on 32 machines</h3>
+    <p class="hook">“Why 480 shards on 32 machines?”</p>
+    <p class="les">Many small shards: growing becomes moving</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/9T8-54iyDY0" data-at="2027-01-02T17:00:00+00:00">Watch the Short</a> <span class="when">Sat 2 Jan 2027</span></p>
+    <p class="srcs">Sources: <a href="https://www.notion.com/blog/sharding-postgres-at-notion">notion.com</a> </p>
+  </div></li>
+  <li id="queue"><span class="n">22</span><div>
+    <span class="chip f-how">HOW IT WORKS</span> <span class="when">Queues</span>
+    <h3>Why uploads say &quot;processing&quot;: message queues explained</h3>
+    <p class="hook">“Why uploads say “processing…”</p>
+    <p class="les">Slow work goes after the response</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/qf8CaiZ-zGc" data-at="2027-01-03T17:00:00+00:00">Watch the Short</a> <span class="when">Sun 3 Jan 2027</span></p>
+    
+  </div></li>
+  <li id="s3-typo"><span class="n">23</span><div>
+    <span class="chip f-outage">OUTAGE FILE</span> <span class="when">Operations</span>
+    <h3>One mistyped command took Amazon S3 down for 4 hours (2017)</h3>
+    <p class="hook">“One mistyped command. 4 hours of S3 down.”</p>
+    <p class="les">Put the limits in the tool</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/Bj5IP3gggCY" data-at="2027-01-04T17:00:00+00:00">Watch the Short</a> <span class="when">Mon 4 Jan 2027</span></p>
+    <p class="srcs">Sources: <a href="https://aws.amazon.com/message/41926/">aws.amazon.com</a> </p>
+  </div></li>
+  <li id="cache-write"><span class="n">24</span><div>
+    <span class="chip f-interview">INTERVIEW QUESTION</span> <span class="when">Caching</span>
+    <h3>Update the cache or delete it? The safe order when data changes</h3>
+    <p class="hook">“Data changed. What do you do first?”</p>
+    <p class="les">Write the database. Then delete the cache.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/nDeb1E8fl2g" data-at="2027-01-05T17:00:00+00:00">Watch the Short</a> <span class="when">Tue 5 Jan 2027</span></p>
+    <p class="srcs">Sources: <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside">learn.microsoft.com</a> <a href="https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf">usenix.org</a> </p>
+  </div></li>
+  <li id="even-shards"><span class="n">25</span><div>
+    <span class="chip f-myth">MYTH</span> <span class="when">Sharding</span>
+    <h3>Sharding does not spread load evenly: the celebrity hot spot</h3>
+    <p class="hook">“Sharding spreads the load evenly.”</p>
+    <p class="les">A shard key spreads data, not load</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/uLY2bXr6loo" data-at="2027-01-06T17:00:00+00:00">Watch the Short</a> <span class="when">Wed 6 Jan 2027</span></p>
+    <p class="srcs">Sources: <a href="https://discord.com/blog/how-discord-stores-trillions-of-messages">discord.com</a> </p>
+  </div></li>
+  <li id="region-dark"><span class="n">26</span><div>
+    <span class="chip f-trace">WHAT HAPPENS WHEN</span> <span class="when">Data centers</span>
+    <h3>A whole data center goes dark: what happens, second by second</h3>
+    <p class="hook">“A data center goes dark. Then what?”</p>
+    <p class="les">Failover takes minutes and can lose seconds</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/iTRuZeA0A88" data-at="2027-01-07T17:00:00+00:00">Watch the Short</a> <span class="when">Thu 7 Jan 2027</span></p>
+    <p class="srcs">Sources: <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html">docs.aws.amazon.com</a> </p>
+  </div></li>
+  <li id="l4-l7"><span class="n">27</span><div>
+    <span class="chip vs">THIS OR THAT</span> <span class="when">Load balancing</span>
+    <h3>Layer 4 vs layer 7 load balancers: what each one can see</h3>
+    <p class="hook">“Layer 4 or layer 7? It’s what they see.”</p>
+    <p class="les">Speed: layer 4. Routing by URL: layer 7.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/bIpmM7eEflM" data-at="2027-01-08T17:00:00+00:00">Watch the Short</a> <span class="when">Fri 8 Jan 2027</span></p>
+    <p class="srcs">Sources: <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html">docs.aws.amazon.com</a> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html">docs.aws.amazon.com</a> </p>
+  </div></li>
+  <li id="golden-signals"><span class="n">28</span><div>
+    <span class="chip f-numbers">BY THE NUMBERS</span> <span class="when">Operations</span>
+    <h3>The four golden signals: what Google SRE says to monitor</h3>
+    <p class="hook">“4 numbers that tell you something is wrong”</p>
+    <p class="les">Latency · traffic · errors · saturation</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/nUI3sACGyD8" data-at="2027-01-09T17:00:00+00:00">Watch the Short</a> <span class="when">Sat 9 Jan 2027</span></p>
+    <p class="srcs">Sources: <a href="https://sre.google/sre-book/monitoring-distributed-systems/">sre.google</a> </p>
+  </div></li>
+  <li id="lru"><span class="n">29</span><div>
+    <span class="chip f-interview">INTERVIEW QUESTION</span> <span class="when">Caching</span>
+    <h3>The cache is full: which item does LRU evict?</h3>
+    <p class="hook">“The cache is full. Who gets kicked out?”</p>
+    <p class="les">A cache keeps what you used recently, and nothing for sure</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/zdAUwwPni84" data-at="2027-01-10T17:00:00+00:00">Watch the Short</a> <span class="when">Sun 10 Jan 2027</span></p>
+    
+  </div></li>
+  <li id="sharding"><span class="n">30</span><div>
+    <span class="chip f-how">HOW IT WORKS</span> <span class="when">Sharding</span>
+    <h3>Database sharding explained: when one database can’t take every write</h3>
+    <p class="hook">“Too many writes for one database?”</p>
+    <p class="les">Shard only when the writes force you to</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/XlSMH1bAojA" data-at="2027-01-11T17:00:00+00:00">Watch the Short</a> <span class="when">Mon 11 Jan 2027</span></p>
+    
+  </div></li>
+  <li id="cache-or-shard"><span class="n">31</span><div>
+    <span class="chip f-interview">INTERVIEW QUESTION</span> <span class="when">Architecture</span>
+    <h3>Database at 90%: add a cache or shard it?</h3>
+    <p class="hook">“Database at 90%. Cache or shard?”</p>
+    <p class="les">Measure the load, then pick the fix</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/EoBYShRJPUA" data-at="2027-01-12T17:00:00+00:00">Watch the Short</a> <span class="when">Tue 12 Jan 2027</span></p>
+    
+  </div></li>
+  <li id="day-one"><span class="n">32</span><div>
+    <span class="chip f-myth">MYTH</span> <span class="when">Architecture</span>
+    <h3>Do you need to build for millions of users on day one?</h3>
+    <p class="hook">“Build for millions from day one.”</p>
+    <p class="les">Build for the users you have, plus one step</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/YhZXyY3aZZU" data-at="2027-01-13T17:00:00+00:00">Watch the Short</a> <span class="when">Wed 13 Jan 2027</span></p>
+    
+  </div></li>
+  <li id="dns-ttl"><span class="n">33</span><div>
+    <span class="chip f-interview">INTERVIEW QUESTION</span> <span class="when">DNS</span>
+    <h3>You moved to a new server but users still reach the old one: DNS TTL</h3>
+    <p class="hook">“New server, new DNS. Users hit the old one.”</p>
+    <p class="les">Change DNS one TTL ahead</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/ixbaGk3d6Xs" data-at="2027-01-14T17:00:00+00:00">Watch the Short</a> <span class="when">Thu 14 Jan 2027</span></p>
+    <p class="srcs">Sources: <a href="https://www.rfc-editor.org/rfc/rfc2181#section-8">rfc-editor.org</a> </p>
+  </div></li>
+  <li id="replicas-vs-shards"><span class="n">34</span><div>
+    <span class="chip vs">THIS OR THAT</span> <span class="when">Databases</span>
+    <h3>Replicas vs shards: one fixes reads, the other fixes writes</h3>
+    <p class="hook">“Replicas or shards? Opposite problems.”</p>
+    <p class="les">Reads: replicas. Writes: shards.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/s3qf7FiKyyk" data-at="2027-01-15T17:00:00+00:00">Watch the Short</a> <span class="when">Fri 15 Jan 2027</span></p>
+    
+  </div></li>
+  <li id="photo-upload"><span class="n">35</span><div>
+    <span class="chip f-trace">WHAT HAPPENS WHEN</span> <span class="when">Architecture</span>
+    <h3>You post a photo: its whole trip through a big system</h3>
+    <p class="hook">“You tap “post”. Here’s where it goes.”</p>
+    <p class="les">Answer fast. Do the slow work after.</p>
+    <p class="meta"><a class="watch" href="https://youtube.com/shorts/nQG_zKTn1Us" data-at="2027-01-16T17:00:00+00:00">Watch the Short</a> <span class="when">Sat 16 Jan 2027</span></p>
+    
+  </div></li>
+  </ol>
+</main>
+<footer><div class="wrap">
+  <p><a href="https://www.youtube.com/@socraticstep">YouTube: @socraticstep</a> · <a href="../scale/">The full explainer</a></p>
+</div></footer>
+<script>
+// before its day a Short is still private on YouTube: show when it comes out instead of a dead link
+for (const a of document.querySelectorAll('a.watch')) {
+  const at = new Date(a.dataset.at);
+  if (Date.now() < at) {
+    const s = document.createElement('span'); s.className = 'when';
+    s.textContent = 'Out ' + at.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+    a.nextElementSibling?.remove();          // the static date: the line above now says when, in the viewer's time
+    a.replaceWith(s);
+  }
+}
+</script>
+</body>
+</html>

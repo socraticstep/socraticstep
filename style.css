@@ -1,0 +1,62 @@
+/* SocraticStep: the explainers' own look. Paper, ink rules, mono small caps; one accent per kind of video. */
+@font-face{font-family:"Atkinson";src:url(fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson Mono";src:url(fonts/atkinsonmono.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--paper:#E6DFD1;--card:#F2F0EB;--ink:#1C1B19;--soft:#3E3B35;--muted:#5F5B54;--line:#C9C5BC;--blue:#0072B2;--red:#B0441A;
+  --gold:#8A5A00;--green:#00775A;--teal:#2E6B7E;--sun:#E8A100;--w:760px}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:18px/1.6 "Atkinson",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0}
+a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 22px}
+.mono,small.k,.chip,nav,code,.when{font-family:"Atkinson Mono",ui-monospace,monospace}
+header.site{border-bottom:2px solid var(--ink)}
+header.site .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:12px}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;gap:18px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+nav a{text-decoration:none}nav a[aria-current]{border-bottom:2px solid var(--ink)}
+main{padding:34px 0 60px}
+h1{font-size:44px;line-height:1.08;letter-spacing:-.03em;margin:.2em 0 .35em;font-weight:800}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.015em;margin:2.2em 0 .6em;padding-top:.7em;border-top:2px solid var(--ink)}
+h3{font-size:19px;margin:1.6em 0 .3em}
+p{margin:.6em 0}
+small.k{display:block;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:21px;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;box-shadow:0 2px 0 rgba(28,27,25,.06)}
+.lesson{background:var(--ink);color:var(--card);border-radius:6px;padding:16px 20px}
+.lesson small.k{color:#E3C58F}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{display:inline-block;padding:10px 16px;border:2px solid var(--ink);border-radius:5px;font-weight:700;text-decoration:none;background:var(--card)}
+.btn.main{background:var(--ink);color:var(--card)}.btn.main:hover{color:#fff;background:#000}
+.btn .sz{font-weight:400;color:var(--muted);font-size:14px}.btn.main .sz{color:#C9C5BC}
+.poster{display:block;border:2px solid var(--ink);border-radius:6px;overflow:hidden;line-height:0}
+.poster img{width:100%;height:auto}
+ol.rules{padding-left:1.4em}ol.rules li{margin:.25em 0;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Atkinson Mono",monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.t{font-family:"Atkinson Mono",monospace;white-space:nowrap;width:4.5em}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+dl.keys{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;font-size:16px}dl.keys dt{font-family:"Atkinson Mono",monospace;font-weight:700}dl.keys dd{margin:0}
+ul.src{padding-left:1.1em}ul.src li{margin:.35em 0}
+.src a,.srcs a{word-break:break-word}
+.note{font-size:15px;color:var(--muted)}
+.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;padding:2px 8px 1px;border-radius:3px;color:#F2F0EB;background:var(--c,var(--ink));vertical-align:2px}
+.chip.vs{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.f-outage{--c:var(--red)}.f-numbers{--c:var(--blue)}.f-interview{--c:var(--ink)}.f-myth{--c:var(--gold)}.f-how{--c:var(--green)}.f-trace{--c:var(--teal)}
+.shorts{list-style:none;padding:0;margin:0}
+.shorts li{display:grid;grid-template-columns:3.2em 1fr;gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.shorts .n{font:800 28px/1 "Atkinson Mono",monospace;color:var(--muted)}
+.shorts h3{margin:.25em 0 .15em;font-size:20px;line-height:1.3}
+.shorts .hook{margin:0;color:var(--soft)}
+.shorts .les{margin:.4em 0 0;font-weight:700}.shorts .les::before{content:"Lesson: ";font-weight:400;color:var(--muted)}
+.shorts .meta{margin:.5em 0 0;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.when{color:var(--muted);font-size:14px}
+.srcs{font-size:14px;margin:.3em 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid a.card{text-decoration:none;display:block}.grid a.card:hover{border-color:var(--ink)}
+.grid a.card b{display:block;font-size:17px;line-height:1.3;margin-top:4px}
+footer{border-top:2px solid var(--ink);padding:18px 0 40px;font-size:15px;color:var(--muted)}
+@media (max-width:620px){html{font-size:17px}h1{font-size:34px}.grid{grid-template-columns:1fr}.shorts li{grid-template-columns:2.4em 1fr}.shorts .n{font-size:22px}}
