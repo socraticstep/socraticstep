@@ -1,7 +1,7 @@
 # socraticstep site
 
 Static site for the SocraticStep channel: the scaling explainer, its interactive version, sources, and the 35 Shorts.
-Hosted on Vercel (no build step). Not published to GitHub.
+Hosted on Vercel (no build step); source at github.com/eyasir329/socraticstep.
 
 ```
 index.html                  home
